@@ -1,5 +1,5 @@
 /* App files are refreshed with every release; 3D data is kept until the data itself changes. */
-const APP = 'atlas-app-da1ed44a07', DATA = 'atlas-data-f7f89ae7f3', SHELL = ["./","app.js?v=da1ed44a07","style.css?v=da1ed44a07","data/atlas.json?v=da1ed44a07","fonts/geist-latin-wght-normal.woff2","fonts/geist-latin-ext-wght-normal.woff2","icon.svg","icon-192.png","manifest.json"];
+const APP = 'atlas-app-169902f9ae', DATA = 'atlas-data-f7f89ae7f3', SHELL = ["./","app.js?v=169902f9ae","style.css?v=169902f9ae","data/atlas.json?v=169902f9ae","fonts/geist-latin-wght-normal.woff2","fonts/geist-latin-ext-wght-normal.woff2","icon.svg","icon-192.png","manifest.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('atlas-') && x !== APP && x !== DATA).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
